@@ -1,0 +1,10 @@
+// Test E01 - Lexical Errors: invalid characters and bad tokens
+
+trainer LexError {
+    heal hp = 100;
+    heal damage = 35@;          // @ is not a valid character
+    item name = "Pikachu;       // Unterminated string
+    heal result = 10 # 5;       // # is not a valid operator
+    badge active = tru;         // 'tru' is not a keyword (typo of 'true')
+    heal value = 3.14.15;       // invalid float literal
+}

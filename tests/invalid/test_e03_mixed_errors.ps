@@ -1,0 +1,9 @@
+// Test E03 - Mixed Errors: unclosed parens, bad keywords
+
+trainer MixedErrors {
+    heal score = (10 + 5;      // MISSING closing paren
+    badg active = true;         // 'badg' is not a keyword (should be 'badge')
+    pokedex("Score: ", score;  // MISSING closing paren
+    item msg = "Pika"
+    pokedex(msg);              // previous line missing semicolon
+}

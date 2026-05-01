@@ -1,0 +1,79 @@
+// Test 05 - Elite Four Challenge
+
+trainer EliteFour {
+    // Player stats
+    heal playerLevel  = 55;
+    heal wins         = 0;
+    heal losses       = 0;
+
+    // Elite Four member levels
+    heal lanceLevel   = 62;
+    heal loreleiLevel = 54;
+    heal brunoLevel   = 58;
+    heal agataLevel   = 60;
+
+    item champion = "Lance";
+
+    // Function: simulate a battle
+    catch battle_sim(playerLvl, opponentLvl) {
+        heal diff = opponentLvl - playerLvl;
+        badge playerWins = false;
+        battle (diff <= 5) {
+            playerWins = true;
+        }
+        release playerWins;
+    }
+
+    pokedex("=== ELITE FOUR CHALLENGE ===");
+    pokedex("Your level: ", playerLevel);
+
+    // Face Lorelei
+    pokedex("--- vs Lorelei (Ice) ---");
+    battle (playerLevel >= loreleiLevel) {
+        wins  = wins + 1;
+        pokedex("You defeated Lorelei!");
+    } else {
+        losses = losses + 1;
+        pokedex("Lorelei is too strong!");
+    }
+
+    // Face Bruno
+    pokedex("--- vs Bruno (Fighting) ---");
+    battle (playerLevel >= brunoLevel) {
+        wins  = wins + 1;
+        pokedex("You defeated Bruno!");
+    } else {
+        losses = losses + 1;
+        pokedex("Bruno overwhelmed you!");
+    }
+
+    // Face Agatha
+    pokedex("--- vs Agatha (Ghost) ---");
+    battle (playerLevel >= agataLevel) {
+        wins  = wins + 1;
+        pokedex("You defeated Agatha!");
+    } else {
+        losses = losses + 1;
+        pokedex("Agatha haunted your dreams!");
+    }
+
+    // Face Lance (champion)
+    pokedex("--- vs ", champion, " (Dragon) ---");
+    battle (playerLevel >= lanceLevel) {
+        wins  = wins + 1;
+        pokedex("You defeated the champion ", champion, "!");
+    } else {
+        losses = losses + 1;
+        pokedex("Lance's dragons were too powerful!");
+    }
+
+    pokedex("=== FINAL SCORE ===");
+    pokedex("Wins:   ", wins);
+    pokedex("Losses: ", losses);
+
+    battle (losses == 0) {
+        pokedex("PERFECT RUN! You are the new Champion!");
+    } else {
+        pokedex("Keep training, Trainer!");
+    }
+}

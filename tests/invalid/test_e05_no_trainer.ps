@@ -1,0 +1,11 @@
+// Test E05 - Missing trainer block and wrong statement order
+
+heal hp = 100;                  // Statement outside trainer block (no trainer)
+pokedex("HP:", hp);
+
+catch orphanFunc() {
+    release;                    // return with no value but inside non-void context
+    heal x = 10;               // unreachable code (not a compile error but bad style)
+}
+
+// No trainer block — this entire file is structurally invalid

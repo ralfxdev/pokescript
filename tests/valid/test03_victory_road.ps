@@ -1,0 +1,18 @@
+// Test 03 - Victory Road (while loop)
+
+trainer VictoryRoad {
+    heal level  = 1;
+    heal maxLvl = 8;
+    heal xp     = 0;
+
+    pokedex("Starting journey through Victory Road!");
+
+    victory (level <= maxLvl) {
+        xp    = xp + level * 10;
+        pokedex("Gym Badge #", level, " obtained! Total XP: ", xp);
+        level = level + 1;
+    }
+
+    pokedex("All ", maxLvl, " badges collected! Final XP: ", xp);
+    pokedex("You are ready for the Pokemon League!");
+}

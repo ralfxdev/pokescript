@@ -1,0 +1,27 @@
+// Test 02 - Battle Simulation (conditionals + arithmetic)
+
+trainer BattleCalc {
+    heal pikachuHP  = 100;
+    heal charizardHP = 150;
+    heal damage      = 35;
+    heal roundCount  = 0;
+
+    // Subtract damage
+    pikachuHP  = pikachuHP  - damage;
+    charizardHP = charizardHP - damage;
+    roundCount  = roundCount + 1;
+
+    pokedex("--- Round ", roundCount, " Results ---");
+    pokedex("Pikachu HP:   ", pikachuHP);
+    pokedex("Charizard HP: ", charizardHP);
+
+    battle (pikachuHP <= 0) {
+        pokedex("Pikachu fainted! Charizard wins!");
+    } else {
+        battle (charizardHP <= 0) {
+            pokedex("Charizard fainted! Pikachu wins!");
+        } else {
+            pokedex("Both Pokemon are still fighting!");
+        }
+    }
+}

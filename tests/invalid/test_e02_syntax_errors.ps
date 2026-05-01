@@ -1,0 +1,13 @@
+// Test E02 - Syntax Errors: missing semicolons and braces
+
+trainer SyntaxError {
+    heal hp = 100          // MISSING semicolon
+    heal damage = 35;
+
+    battle (hp > 0) {
+        pokedex("Still alive!")
+                            // MISSING closing brace for battle block
+
+    heal mp = 50;
+    pokedex("MP: " mp);    // MISSING comma between arguments
+}

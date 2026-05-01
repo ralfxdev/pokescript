@@ -1,0 +1,29 @@
+// Test 04 - Pokedex Scanner (for loop + function)
+
+trainer PokedexScanner {
+    heal totalPokemon = 151;
+    heal count        = 0;
+
+    catch scanRegion(limit) {
+        heal i = 0;
+        run i in range(1, limit) {
+            count = count + 1;
+        }
+        release count;
+    }
+
+    pokedex("Scanning Kanto Pokedex...");
+
+    run i in range(1, 10) {
+        pokedex("Scanning Pokemon #", i);
+    }
+
+    pokedex("Scan complete. First 9 Pokemon registered.");
+
+    badge completed = true;
+    battle (completed) {
+        pokedex("Pokedex entry: BULBASAUR");
+        pokedex("Type: Grass / Poison");
+        pokedex("Height: 0.7m  Weight: 6.9kg");
+    }
+}
